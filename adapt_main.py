@@ -13,6 +13,7 @@ import tree_v1
 import forest_v1
 import tree_v2
 import forest_v2
+import visulize
 
 def main():
     #Loads data from folders
@@ -39,7 +40,7 @@ def main():
         print(f"{result['name']:<10} {result['accuracy']: .1%} ")
 
     #Creates visulizations    
-
+    visulize.make_charts(results)
 
 
 #Main block to run when called
