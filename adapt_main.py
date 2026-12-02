@@ -13,6 +13,9 @@ import tree_v1
 import forest_v1
 import tree_v2
 import forest_v2
+import transformer_v1
+import transformer_v2
+import transformer_v3
 import visulize
 
 def main():
@@ -27,7 +30,7 @@ def main():
         "Data/DXC09_Industrial_Tier1CompetitionData20090327/ADAPTtier1CompetitionData.xls")
 
     #Runs model attempts 
-    attempts = [tree_v1, forest_v1, tree_v2, forest_v2]
+    attempts = [tree_v1, forest_v1, tree_v2, forest_v2, transformer_v1, transformer_v2, transformer_v3]
 
     results = []
     for attempt in attempts:
