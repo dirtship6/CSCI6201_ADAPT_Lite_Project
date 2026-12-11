@@ -2,7 +2,7 @@
 CSCI 6201 Final Project - ADAPT Lite Fault Detection
 Author: Cole VonOhlen 
 Email: cole.vonohlen@gwu.edu
-Date: November 23, 2026
+Date: December 11, 2026
 
 Description: Code to pull in and process ADAPT data to be leveraged by various models. 
   
@@ -39,8 +39,8 @@ def load_run(path):
 
 #Checks the newly created table from load_data for missing raw data
 def check_run(run, run_name):
-    assert run.shape == (480, 21), f"{run_name} has shape {run.shape}"          #
-    assert run.isna().sum().sum() == 0, f"{run_name} has missing values"         #
+    assert run.shape == (480, 21), f"{run_name} has shape {run.shape}"              #
+    assert run.isna().sum().sum() == 0, f"{run_name} has missing values"            #
 
 #Read answer key
 def load_labels(answer_key_xls):                                    
@@ -57,7 +57,7 @@ def load_set(set_name, run_folder, answer_key_xls):
     runs = []                                                       #Creates an empty list to make one row per run
     for run_name in labels["run"]:                                  #Goes through every run in the answer key 
         run = load_run(Path(run_folder) / (run_name + ".txt"))      #Builds a file path and loads the 480 x 21 table 
-        #check_run(run, run_name)                                                   #
+        #check_run(run, run_name)                                   #
         runs.append(run)                                            #Adds to the list
 
     faulty_count = labels["faulty"].sum()                            #Adds up the amount of faulty runs

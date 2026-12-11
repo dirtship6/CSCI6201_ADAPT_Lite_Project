@@ -2,7 +2,7 @@
 CSCI 6201 Final Project - ADAPT Lite Fault Detection
 Author: Cole VonOhlen 
 Email: cole.vonohlen@gwu.edu
-Date: November 23, 2026
+Date: December 11, 2026
 
 Description: Code to pull in and process data from NASA's Advanced Diagnostics and Prognostics Testbed (ADAPT) challenge set. 
   

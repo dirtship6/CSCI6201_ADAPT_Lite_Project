@@ -2,7 +2,7 @@
 CSCI 6201 Final Project - ADAPT Lite Fault Detection
 Author: Cole VonOhlen 
 Email: cole.vonohlen@gwu.edu
-Date: November 23, 2026
+Date: December 11, 2026
 
 Description: Main codeblock to perform overall analysis on NASA's Advanced Diagnostics and Prognostics Testbed (ADAPT) challenge set. 
   
@@ -19,37 +19,34 @@ import transformer_v2
 import transformer_v3
 import visulize
 
+#Main codeblock to send data to load_data, get it back and distribute to all the models, then hand it to visulize
 def main():
-    #Loads data from folders
-    train_runs, train_labels = load_set(
-        "Training",
-        "Data/DXC09_Industrial_Tier1SampleData_20090225", 
-        "Data/DXC09_Industrial_Tier1SampleData_20090225/ADAPTtier1Data.xls")
-    test_runs, test_labels = load_set(
-        "Test", 
-        "Data/DXC09_Industrial_Tier1CompetitionData20090327", 
-        "Data/DXC09_Industrial_Tier1CompetitionData20090327/ADAPTtier1CompetitionData.xls")
+    train_runs, train_labels = load_set(                                                                #Passing training data to function in load_data 
+        "Training",                                                                                     #Name used in printout
+        "Data/DXC09_Industrial_Tier1SampleData_20090225",                                               #File of training data
+        "Data/DXC09_Industrial_Tier1SampleData_20090225/ADAPTtier1Data.xls")                            #Answer key file
+    test_runs, test_labels = load_set(                                                                  #Passing testing data to function in load_data  
+        "Test",                                                                                         #Name used in printout
+        "Data/DXC09_Industrial_Tier1CompetitionData20090327",                                           #File of testing data
+        "Data/DXC09_Industrial_Tier1CompetitionData20090327/ADAPTtier1CompetitionData.xls")             #Answer key file
 
-    #Runs model attempts 
-    attempts = [tree_v1, forest_v1, tree_v2, forest_v2, forest_v3, transformer_v1, transformer_v2, transformer_v3]
+    attempts = [tree_v1, forest_v1, tree_v2, forest_v2, forest_v3, transformer_v1, transformer_v2, transformer_v3]       #List of model attempts 
 
-    results = []
-    for attempt in attempts:
-        result = attempt.run_attempt(train_runs, train_labels, test_runs, test_labels)
-        results.append(result)
+    results = []                                                                                        #Create an empty list for results
+    for attempt in attempts:                                                                            #Loop to go through all the model outputs
+        result = attempt.run_attempt(train_runs, train_labels, test_runs, test_labels)                  #Sends data to models run_attempt function and gets bundled data back
+        results.append(result)                                                                          #Add model data to results list 
 
-    #Prints initial chart 
-    print("Attempt    Accuracy")
-    for result in results:
-        print(f"{result['name']:<10} {result['accuracy']: .1%} ")
-
-    #Creates visulizations    
-    visulize.make_charts(results)
+    print("Attempt    Accuracy")                                                                        #Prints heading for inital chart
+    for result in results:                                                                              #Loops through all the results
+        print(f"{result['name']:<10} {result['accuracy']: .1%} ")                                       #Prints out the the name and accuracy of each model attempt
+ 
+    visulize.make_charts(results)                                                                       #Send all results to visulize to make charts
 
 
-#Main block to run when called
-if __name__ == "__main__":
-    main()
+#Main block to run only when called
+if __name__ == "__main__":                                                                                  
+    main()                                                                                              #Calling codeblock and running program
     
 
 
