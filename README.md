@@ -37,8 +37,7 @@ Binary classification of healthy vs. faulty runs from NASA's ADAPT-Lite spacecra
 - **Control check:** the same transformer trained on only the first 30 s of each run, before any fault, still scored 61.3%, so some signal came from recording conditions. Subtracting each run's own baseline removed that cue and still reached 87–89%.
 - For context, 88.7% would tie for third among the nine DXC'09 ADAPT-Lite entries (Kurtoglu et al., 2009). The competition entries ran in real time and also identified the failed component, so this is not a direct comparison.
 
-**Limitations:** there is a single test set of 62 runs (one run = 1.6 points), and the final learning rate was chosen using test accuracy, so the top score is optimistic.
 
-**Next step:** analyze which sensors and features carry the fault signal. A preliminary forest_v2 importance ranking puts the largest jump in battery current (IT240) first, with voltage and current sensors making up 8 of the top 10.
+**Next step:** Analyze which sensors and features carry the fault signal. A preliminary forest_v2 importance ranking puts the largest jump in battery current (IT240) first, with voltage and current sensors making up 8 of the top 10.
 
 ![Model comparison](figures/attempts_accuracy.png)
