@@ -37,10 +37,15 @@ def load_run(path):
     run = run.drop(columns=["Time"])                                #Drop the old time column
     return run                                                         
 
-#Checks the newly created table from load_data for missing raw data
-def check_run(run, run_name):
-    assert run.shape == (480, 21), f"{run_name} has shape {run.shape}"              #
-    assert run.isna().sum().sum() == 0, f"{run_name} has missing values"            #
+#Checks one run for the wrong shape or missing data
+def check_run(run):
+    shape = 0                                                       #Initializing shape for each run
+    missing = 0                                                     #Initializing missing for each run 
+    if run.shape != (480,21):                                       #Checking the shape to see if its the standard size
+        shape = 1                                                   #Incrimenting by 1 if its not
+    if run.isna().sum().sum() >0:                                   #Checking for missing values
+        missing = 1                                                 #Incrimenting by 1 if its not
+    return shape, missing
 
 #Read answer key
 def load_labels(answer_key_xls):                                    
@@ -55,12 +60,16 @@ def load_set(set_name, run_folder, answer_key_xls):
     labels = load_labels(answer_key_xls)                            #Takes the readings from the answer key
     
     runs = []                                                       #Creates an empty list to make one row per run
+    shape_count = 0                                                 #Initializing shape_count to sum the total 
+    missing_count = 0                                               #Initializing missing_count to sum the total missing
     for run_name in labels["run"]:                                  #Goes through every run in the answer key 
         run = load_run(Path(run_folder) / (run_name + ".txt"))      #Builds a file path and loads the 480 x 21 table 
-        #check_run(run, run_name)                                   #
+        shape, missing = check_run(run)                             #Sends the run to check_run and gets back shape and missing
+        shape_count += shape                                        #Incriments shape_count if not 480x21
+        missing_count += missing                                    #Incriments missing_count if missing values
         runs.append(run)                                            #Adds to the list
 
-    faulty_count = labels["faulty"].sum()                            #Adds up the amount of faulty runs
-    healthy_count = len(labels) - faulty_count                       #Calculates healty runs
-    print(f"Loaded {len(runs)} {set_name} runs: each with no missing values and a shape of {runs[0].shape}: {faulty_count} faulty and {healthy_count} healthy")   #Expected output 59/27/32 and 62/32/30
+    faulty_count = labels["faulty"].sum()                           #Adds up the amount of faulty runs
+    healthy_count = len(labels) - faulty_count                      #Calculates healty runs
+    print(f"Loaded {len(runs)} {set_name} runs: {missing_count} with missing values and {shape_count} not 480 X 21: {faulty_count} faulty and {healthy_count} healthy")   #Expected output 59/0/9/27/32 and 62/0/7/32/30
     return runs, labels   

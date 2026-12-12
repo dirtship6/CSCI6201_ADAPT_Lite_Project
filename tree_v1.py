@@ -4,7 +4,7 @@ Author: Cole VonOhlen
 Email: cole.vonohlen@gwu.edu
 Date: December 11, 2026
 
-Description: Code to pull in and process data from NASA's Advanced Diagnostics and Prognostics Testbed (ADAPT) challenge set. 
+Description: Initial decison tree model using mean change, spread change, and slope. 
   
 """
 
@@ -22,29 +22,29 @@ def run_features(run):
     row = {}                                                        #Creates an empty dictionary to hold the values
     for sensor in run.columns:                                      #Iterates through each sensor
         if sensor != "TIME":                                        #Visits all 20 sensor columns but skips TIME
-            row[sensor + "_mean_change"] = window[sensor].mean() - start[sensor].mean() #Windos average minus start average
+            row[sensor + "_mean_change"] = window[sensor].mean() - start[sensor].mean() #Windows average minus start average
             row[sensor + "_spread_change"] = window[sensor].std() - start[sensor].std() #How much the readings shift after the start versus before
             row[sensor + "_slope"] = np.polyfit(window["TIME"], window[sensor], 1)[0]   #Fits a line through the windows readings
     return row
 
 
-#Pulls functions together to process runs and compare to the key
+#Turns a list of runs into a feature table with one run per row
 def build_table(runs):
     rows = []                                                       #Creates an empty list to make one row per run
-    for run in runs:                                  #Goes through every run in the answer key 
-        rows.append(run_features(run))                                            #Adds to the list
+    for run in runs:                                                #Goes through every run in the answer key 
+        rows.append(run_features(run))                              #Summarizes the run into one row of features and adds it
     return pd.DataFrame(rows)
 
-
+#Pulls in data from main to train, test and produce results
 def run_attempt(train_runs, train_labels, test_runs, test_labels):
-    X_train = build_table(train_runs)
-    X_test = build_table(test_runs)
-    y_train = train_labels["faulty"].to_numpy()
-    y_test = test_labels["faulty"].to_numpy()
+    X_train = build_table(train_runs)                                   #Builds a table of 59 training runs
+    X_test = build_table(test_runs)                                     #Builds a table of 62 test runs
+    y_train = train_labels["faulty"].to_numpy()                         #Training answers, 1 for faulty and 0 for healthy
+    y_test = test_labels["faulty"].to_numpy()                           #Test answers to use for scoring
 
-    model = DecisionTreeClassifier(random_state=42)
-    model.fit(X_train, y_train)
-    predictions = model.predict(X_test)
+    model = DecisionTreeClassifier(random_state=42)                     #Setting the model to a decision tree
+    model.fit(X_train, y_train)                                         #Training the model on training run and answers 
+    predictions = model.predict(X_test)                                 #Testing the model
 
     return {
         "name": "tree_v1",
