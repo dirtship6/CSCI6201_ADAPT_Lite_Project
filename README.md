@@ -34,10 +34,9 @@ Binary classification of healthy vs. faulty runs from NASA's ADAPT-Lite spacecra
 **Key findings**
 - Tree models on hand-crafted summary features plateaued around 71%, and adding features didn't reliably help with only 59 training runs.
 - A small PyTorch transformer reading the sensor sequence over time did best. The top model, transformer_v3, had **0 false alarms** and 7 missed faults.
-- **Control check:** the same transformer trained on only the first 30 s of each run, before any fault, still scored 61.3%, so some signal came from recording conditions. Subtracting each run's own baseline removed that cue and still reached 87–89%.
 - For context, 88.7% would tie for third among the nine DXC'09 ADAPT-Lite entries (Kurtoglu et al., 2009). The competition entries ran in real time and also identified the failed component, so this is not a direct comparison.
 
 
-**Next step:** Analyze which sensors and features carry the fault signal. A preliminary forest_v2 importance ranking puts the largest jump in battery current (IT240) first, with voltage and current sensors making up 8 of the top 10.
+**Next Step** Analyze which sensors and features carry the fault signal. A preliminary forest_v2 importance ranking puts the largest jump in battery current (IT240) first, with voltage and current sensors making up 8 of the top 10.
 
 ![Model comparison](figures/attempts_accuracy.png)
