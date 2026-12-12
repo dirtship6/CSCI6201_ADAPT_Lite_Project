@@ -17,7 +17,7 @@ Classification model that will identify healthy vs faulty spacecraft power syste
 
 ## Final Results: 
 
-Binary classification of healthy vs. faulty runs from NASA's ADAPT-Lite spacecraft power testbed (DXC'09 Industrial Track, Tier 1). Models were trained on the 59 sample runs and tested once on the 62 competition runs.
+Classification of healthy vs. faulty runs from NASA's ADAPT-Lite spacecraft power testbed (DXC'09 Industrial Track, Tier 1) was attempted on numerous models utilizing a optimized workflow to track progression of model and data exploration. Models were trained on the 59 sample runs and tested once on the 62 competition runs.
 
 | Attempt | Input | Correct (of 62) | Accuracy |
 |---|---|---|---|
@@ -32,9 +32,9 @@ Binary classification of healthy vs. faulty runs from NASA's ADAPT-Lite spacecra
 | **transformer_v3** | raw − own 30 s baseline, lr 0.0005 | **55** | **88.7%** |
 
 **Key findings**
-- Tree models on hand-crafted summary features plateaued around 71%, and adding features didn't reliably help with only 59 training runs.
-- A small PyTorch transformer reading the sensor sequence over time did best. The top model, transformer_v3, had **0 false alarms** and 7 missed faults.
-- For context, 88.7% would tie for third among the nine DXC'09 ADAPT-Lite entries (Kurtoglu et al., 2009). The competition entries ran in real time and also identified the failed component, so this is not a direct comparison.
+- Tree and forest models on hand-crafted summary features plateaued around 71%, and adding features didn't reliably help with only 59 training runs.
+- A small PyTorch transformer reading the sensor sequence over time did best. The top model, transformer_v3, had 0 false alarms and 7 missed faults.
+- For context, 88.7% would tie for third among the nine DXC'09 ADAPT-Lite entries (Kurtoglu et al., 2009).
 
 
 **Next Step** Analyze which sensors and features carry the fault signal. A preliminary forest_v2 importance ranking puts the largest jump in battery current (IT240) first, with voltage and current sensors making up 8 of the top 10.
