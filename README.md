@@ -16,7 +16,6 @@ DXC'09 Industrial Track, Tier 1 (ADAPT-Lite)
 Classification model that will identify healthy vs faulty spacecraft power systems. 
 
 ## Final Results: 
-## Results
 
 Binary classification of healthy vs. faulty runs from NASA's ADAPT-Lite spacecraft power testbed (DXC'09 Industrial Track, Tier 1). Models were trained on the 59 sample runs and tested once on the 62 competition runs.
 
